@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>講義音声トランスライター</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>講義音声トランスライター</h1>
+            <p class="subtitle">音声をアップロードして、文字起こしと要約を瞬時に生成</p>
+        </header>
+
+        <main>
+            <section class="input-section">
+                <div class="input-group">
+                    <label for="lecture-name">講義名（任意）</label>
+                    <input type="text" id="lecture-name" placeholder="例：経済学概論 第5回">
+                </div>
+
+                <div class="input-group">
+                    <label for="api-key">Gemini APIキー (必須)</label>
+                    <input type="password" id="api-key" placeholder="AIZA...">
+                    <p class="helper-text"><a href="https://aistudio.google.com/app/apikey" target="_blank">APIキーを取得する</a></p>
+                </div>
+
+                <div class="input-group">
+                    <label for="audio-file">音声ファイル (必須)</label>
+                    <div class="file-upload-wrapper">
+                        <input type="file" id="audio-file" accept="audio/*">
+                        <div class="file-upload-design">
+                            <span class="upload-icon">📁</span>
+                            <span class="upload-text">ファイルを選択またはドラッグ</span>
+                        </div>
+                    </div>
+                    <p id="file-info" class="file-info"></p>
+                </div>
+
+                <button id="process-btn" class="primary-btn">
+                    <span class="btn-text">実行する</span>
+                    <span class="loader hidden"></span>
+                </button>
+            </section>
+
+            <section id="status-area" class="status-area hidden">
+                <p id="status-message"></p>
+            </section>
+
+            <section id="result-area" class="result-area hidden">
+                <div class="result-card">
+                    <div class="card-header">
+                        <h2>要約 (3行)</h2>
+                        <button class="copy-btn" data-target="summary-result">コピー</button>
+                    </div>
+                    <div id="summary-result" class="card-content"></div>
+                </div>
+
+                <div class="result-card">
+                    <div class="card-header">
+                        <h2>重要ポイント (3〜5個)</h2>
+                        <button class="copy-btn" data-target="points-result">コピー</button>
+                    </div>
+                    <div id="points-result" class="card-content"></div>
+                </div>
+
+                <div class="result-card">
+                    <div class="card-header">
+                        <h2>全文文字起こし</h2>
+                        <button class="copy-btn" data-target="transcript-result">コピー</button>
+                    </div>
+                    <div id="transcript-result" class="card-content transcript"></div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Lecture Transcriber MVP</p>
+        </footer>
+    </div>
+
+    <!-- Gemini API SDK -->
+    <script type="importmap">
+    {
+      "imports": {
+        "@google/generative-ai": "https://esm.run/@google/generative-ai"
+      }
+    }
+    </script>
+    <script type="module" src="app.js"></script>
+</body>
+</html>
